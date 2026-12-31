@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة حب لـ مَريم - 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090507;
+            --burgundy: #6d152d;
+            --burgundy-deep: #460b1c;
+            --burgundy-light: #932242;
+            --gold: #dfb86b;
+            --gold-bright: #fce4a6;
+            --gold-dark: #8f6722;
+            --paper: #fcf6ec;
+            --paper-edge: #efe1c9;
+            --ink: #2a141a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: radial-gradient(circle at 50% 0%, #4a1224 0%, #19070d 55%, var(--bg-dark) 100%);
+            color: var(--paper);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            opacity: 0;
+            animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.6); }
+            50% { opacity: 0.65; transform: scale(1.2); }
+        }
+
+        .view {
+            position: relative;
+            z-index: 1;
+            min-height: 100dvh;
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px 40px;
+        }
+
+        .view.active {
+            display: flex;
+            animation: fadeView 0.5s ease forwards;
+        }
+
+        @keyframes fadeView {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الخانة الأولى: العد التنازلي */
+        .countdown-card {
+            width: 100%;
+            max-width: 540px;
+            background: linear-gradient(160deg, rgba(61, 11, 25, 0.85), rgba(22, 7, 13, 0.94));
+            border: 1px solid rgba(230, 194, 122, 0.35);
+            border-radius: 28px;
+            padding: 34px 22px 30px;
+            text-align: center;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 35px rgba(230, 194, 122, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(230, 194, 122, 0.14);
+            border: 1px solid rgba(230, 194, 122, 0.4);
+            color: var(--gold-bright);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .countdown-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.9rem, 6vw, 2.6rem);
+            color: var(--paper);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .countdown-subtitle {
+            color: rgba(251, 245, 234, 0.78);
+            font-size: 0.98rem;
+            margin-bottom: 26px;
+        }
+
+        .timer-grid {
+            direction: ltr;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .time-box {
+            background: rgba(14, 5, 9, 0.68);
+            border: 1px solid rgba(230, 194, 122, 0.28);
+            border-radius: 18px;
+            padding: 16px 6px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .time-value {
+            font-size: clamp(1.5rem, 6vw, 2.25rem);
+            font-weight: 700;
+            color: var(--gold-bright);
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-label {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: rgba(251, 245, 234, 0.75);
+        }
+
+        /* الخانة الثانية: الظرف والرسالة */
+        .envelope-wrapper {
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .envelope-scene {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 4 / 2.8;
+            cursor: pointer;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            background: linear-gradient(160deg, var(--burgundy-light), var(--burgundy) 55%, var(--burgundy-deep));
+            box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(230, 194, 122, 0.28);
+            overflow: hidden;
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(32deg, rgba(0, 0, 0, 0.34) 0%, transparent 52%),
+                linear-gradient(-32deg, rgba(0, 0, 0, 0.34) 0%, transparent 52%);
+            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            background: linear-gradient(180deg, #8b243f, var(--burgundy-deep));
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.7s ease;
+            z-index: 3;
+        }
+
+        .wax-seal {
+            position: absolute;
+            left: 50%;
+            top: 56%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, var(--gold-bright), var(--gold) 52%, var(--gold-dark) 100%);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            color: #4d0d1d;
+            z-index: 4;
+            border: 3px solid rgba(255, 236, 185, 0.55);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .envelope-scene.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-scene.open .wax-seal {
+            transform: translate(-50%, -50%) scale(0.3);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-prompt {
+            font-size: 0.98rem;
+            color: var(--gold-bright);
+            text-align: center;
+            min-height: 28px;
+        }
+
+        .letter-card {
+            display: none;
+            width: 100%;
+            background: linear-gradient(180deg, #fdf8ef 0%, var(--paper) 65%, var(--paper-edge) 100%);
+            color: var(--ink);
+            border-radius: 24px;
+            padding: 28px 22px 32px;
+            border: 1px solid rgba(230, 194, 122, 0.65);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+        }
+
+        .letter-card.revealed {
+            display: block;
+            animation: fadeView 0.65s ease forwards;
+        }
+
+        .letter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid rgba(94, 20, 40, 0.16);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .letter-to {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--burgundy);
+        }
+
+        .skip-btn {
+            padding: 7px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(94, 20, 40, 0.25);
+            background: rgba(94, 20, 40, 0.06);
+            color: var(--burgundy);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .skip-btn.hidden {
+            display: none;
+        }
+
+        .letter-body {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.22rem, 4.4vw, 1.45rem);
+            line-height: 2.05;
+            white-space: pre-line;
+            color: var(--ink);
+            min-height: 120px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.25em;
+            background: var(--gold-dark);
+            vertical-align: text-bottom;
+            margin-right: 3px;
+            animation: blink 0.8s infinite;
+        }
+
+        .cursor.done {
+            display: none;
+        }
+
+        /* قسم ذكرياتنا التفاعلي */
+        .memory-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px dashed rgba(94, 20, 40, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .memory-toggle-btn {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(223, 184, 107, 0.65);
+            background: linear-gradient(135deg, #fffaf0, #f5e6c8);
+            color: var(--burgundy);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(70, 11, 28, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .memory-toggle-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(70, 11, 28, 0.14);
+        }
+
+        .memory-frame {
+            display: none;
+            width: 100%;
+            max-width: 310px;
+            background: #fffdf9;
+            border-radius: 18px;
+            padding: 10px;
+            border: 1px solid rgba(223, 184, 107, 0.55);
+            box-shadow: 0 14px 30px rgba(36, 12, 18, 0.14);
+            text-align: center;
+        }
+
+        .memory-frame.open {
+            display: block;
+            animation: fadeView 0.35s ease forwards;
+        }
+
+        .memory-photo {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .memory-caption {
+            margin-top: 9px;
+            font-family: 'Amiri', serif;
+            font-size: 1.05rem;
+            color: var(--burgundy);
+        }
+
+        /* قسم الرد المرتب عمودياً */
+        .reply-section {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px dashed rgba(94, 20, 40, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reply-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            text-align: right;
+        }
+
+        #replyForm {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .reply-textarea {
+            width: 100%;
+            min-height: 115px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(109, 21, 45, 0.28);
+            background: #fffdf9;
+            color: var(--ink);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .reply-textarea:focus {
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(109, 21, 45, 0.12);
+        }
+
+        .reply-submit-btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy), var(--burgundy-deep));
+            color: var(--gold-bright);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(70, 11, 28, 0.28);
+            border: 1px solid rgba(223, 184, 107, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .reply-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(70, 11, 28, 0.36);
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .reply-toast {
+            margin-top: 10px;
+            font-size: 0.86rem;
+            color: #1f7a44;
+            min-height: 20px;
+            text-align: center;
+        }
+
+        .reply-sent-box {
+            display: none;
+            margin-top: 14px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(94, 20, 40, 0.06);
+            border: 1px solid rgba(94, 20, 40, 0.18);
+        }
+
+        .reply-sent-box.visible {
+            display: block;
+            animation: fadeView 0.4s ease forwards;
+        }
+
+        .reply-sent-heading {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            margin-bottom: 8px;
+        }
+
+        .reply-sent-text {
+            background: #fffdf9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: var(--ink);
+            white-space: pre-wrap;
+            margin-bottom: 14px;
+            border: 1px solid rgba(94, 20, 40, 0.12);
+        }
+
+        .reply-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .reply-action-btn {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .reply-action-btn.tellonym {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+            color: #240c12;
+        }
+
+        .reply-action-btn.edit {
+            background: transparent;
+            color: var(--burgundy);
+            border: 1.5px solid rgba(94, 20, 40, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+    <main class="view active" id="countdownView">
+        <div class="countdown-card">
+            <div class="badge">✨ استقبال عام 2027</div>
+            <h1 class="countdown-title">إلى مَريم.. أجمل أقداري</h1>
+            <p class="countdown-subtitle">العد التنازلي لبداية سنة جديدة وأنتِ فيها أجمل ما أملك</p>
+
+            <div class="timer-grid" aria-label="العد التنازلي">
+                <div class="time-box">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">أيام</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">ساعات</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">دقائق</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">ثواني</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="view" id="letterView">
+        <div class="envelope-wrapper">
+            <div class="envelope-scene" id="envelopeScene" role="button" tabindex="0" aria-label="فتح الظرف">
+                <div class="envelope-body">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal" aria-hidden="true">❣️</div>
+                </div>
+            </div>
+            <div class="envelope-prompt" id="envelopePrompt">اضغط على الختم الذهبي لفتح الرسالة ✨</div>
+
+            <article class="letter-card" id="letterCard">
+                <div class="letter-header">
+                    <div class="letter-to">إلى مَريم ❣️</div>
+                    <button type="button" class="skip-btn" id="skipTypeBtn">تخطي الكتابة</button>
+                </div>
+
+                <div class="letter-body" id="letterBody"><span class="cursor" id="cursor"></span></div>
+
+                <section class="memory-section" aria-label="ذكرياتنا">
+                    <button type="button" class="memory-toggle-btn" id="memoryToggleBtn" aria-expanded="false">
+                        ذكرياتنا ❣️
+                    </button>
+                    <div class="memory-frame" id="memoryFrame">
+                        <img
+                            class="memory-photo"
+                            id="memoryPhoto"
+                            src="https://cdn.imagetourls.com/uploads/tyImg/12CUKJOzu.jpg"
+                            onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27800%27 viewBox=%270 0 600 800%27%3E%3Crect width=%27600%27 height=%27800%27 fill=%27%23460b1c%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27%23fce4a6%27 font-family=%27sans-serif%27 font-size=%2736%27%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E';"
+                            alt="صورة ذكرياتنا"
+                        >
+                        <div class="memory-caption">أجمل لحظاتنا معاً ✨</div>
+                    </div>
+                </section>
+
+                <section class="reply-section" id="replySection" aria-label="رد مريم">
+                    <div class="reply-title">انتضر ردج الحلو 🤓</div>
+                    <form id="replyForm">
+                        <textarea
+                            class="reply-textarea"
+                            id="replyInput"
+                            placeholder="اكتبي هنا كل اللي بقلبكِ..."
+                            required
+                        ></textarea>
+                        <button type="submit" class="reply-submit-btn" id="replySubmitBtn">
+                            إرسال الرد ❣️
+                        </button>
+                    </form>
+                    <div class="reply-toast" id="replyToast" role="status" aria-live="polite"></div>
+
+                    <div class="reply-sent-box" id="replySentBox">
+                        <div class="reply-sent-heading">انتضر ردج الحلو ❣️</div>
+                        <div class="reply-sent-text" id="replySentText"></div>
+                        <div class="reply-actions">
+                            <a
+                                class="reply-action-btn tellonym"
+                                id="tellonymReplyBtn"
+                                href="https://tellonym.me/iv5r8"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                إرسال إلى Tellonym
+                            </a>
+                            <button type="button" class="reply-action-btn edit" id="editReplyBtn">
+                                تعديل الرد ✏️
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </section>
+
+    <script>
+        const LETTER_TEXT = `وإن وجودك في حياتي من الأشياء اللي أحمد ربي عليها كل يوم.
+كل عام وأنت بخير، وكل عام وأنت أقرب لقلبي من كل سيء، وكل عام وأنت فرحتي اللي ما تشبه أي فرحة أتمنى لك أيامًا تشبه جمال قلبك، وسنينًا مليانة بالضحكات وتحقيق الأمنيات، وأتمنى أن تبقى السعادة رفيقة دربك مهما تغيّرت الأيام.
+أنت مو مجرد شخص مر في حياتي، أنت حكاية حلوة ما ودي تنتهي، وشعور جميل ما أبي أفقده: وأمنيّة أدعي من قلبي إنها تبقى معي في كل أعوامي.
+أحب تفاصيلك الصغيرة قبل الكبيرة، أحب صوتك وضحكتك وطريقتك وكلامك، وحتى الأشياء اللي يمكن ما تنتبه لها، بالنسبة لي لها مكان مختلف.
+وإذا سألتني وش أتمنى في كل سنة جديدة؟ بقول لك:
+أتمنى أشوفك بخير، وأسمع ضحكتك، وأكون من الأشخاص اللي يضيفون لحياتك فرحًا، مو وجعًا.
+اللّٰه يجعل كل أعوامك أجمل مما تمنيت، ويبعد عن قلبك كل حزن، ويعطيك من الفرح أضعاف اللي تتمناه.
+كل عام وأنت حبيبي، وكل عام وأنت أجمل صدفة وأحلى نصيب، وكل عام وأنا أختارك من بين كل الناس، ولو رجع فيني العمر ألف مرة، لاخترت وجودك في كل مرة.
+أحبك بعدد الأيام اللي مضت، وبعدد الآيام اللي جاية، وبكل شعور حلو ما قدرت أوصفه لك بالكلام."♥️♥️♥️♥️"`;
+
+        const ambientLayer = document.getElementById('ambientLayer');
+        for (let i = 0; i < 36; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'sparkle';
+            const size = 2 + Math.random() * 3.5;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.top = `${Math.random() * 100}%`;
+            dot.style.setProperty('--dur', `${3 + Math.random() * 4}s`);
+            dot.style.setProperty('--delay', `${Math.random() * 4}s`);
+            ambientLayer.appendChild(dot);
+        }
+
+        const targetDate = new Date('2027-01-01T00:00:00+03:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownView = document.getElementById('countdownView');
+        const letterView = document.getElementById('letterView');
+        let hasUnlockedLetter = false;
+
+        function unlockLetterView() {
+            if (hasUnlockedLetter) return;
+            hasUnlockedLetter = true;
+            countdownView.classList.remove('active');
+            letterView.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateCountdown() {
+            const diff = Math.max(0, targetDate - Date.now());
+            daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+            minutesEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+            secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+            if (diff <= 0) {
+                unlockLetterView();
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        const envelopeScene = document.getElementById('envelopeScene');
+        const envelopePrompt = document.getElementById('envelopePrompt');
+        const letterCard = document.getElementById('letterCard');
+        const letterBody = document.getElementById('letterBody');
+        const cursor = document.getElementById('cursor');
+        const skipTypeBtn = document.getElementById('skipTypeBtn');
+
+        let isEnvelopeOpened = false;
+        let charIndex = 0;
+        let typewriterTimer = null;
+
+        function renderLetterText() {
+            letterBody.textContent = LETTER_TEXT.slice(0, charIndex);
+            letterBody.appendChild(cursor);
+        }
+
+        function finishTypewriter() {
+            if (typewriterTimer) {
+                clearTimeout(typewriterTimer);
+                typewriterTimer = null;
+            }
+            charIndex = LETTER_TEXT.length;
+            renderLetterText();
+            cursor.classList.add('done');
+            skipTypeBtn.classList.add('hidden');
+        }
+
+        function stepTypewriter() {
+            if (charIndex < LETTER_TEXT.length) {
+                charIndex += 1;
+                renderLetterText();
+                const currentChar = LETTER_TEXT[charIndex - 1];
+                const delay = currentChar === '\n' ? 95 : 28;
+                typewriterTimer = setTimeout(stepTypewriter, delay);
+            } else {
+                finishTypewriter();
+            }
+        }
+
+        function openEnvelope() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
+            envelopeScene.classList.add('open');
+            envelopePrompt.textContent = 'تم فتح الظرف.. اقرئي رسالتكِ ✨';
+
+            setTimeout(() => {
+                letterCard.classList.add('revealed');
+                charIndex = 0;
+                cursor.classList.remove('done');
+                skipTypeBtn.classList.remove('hidden');
+                stepTypewriter();
+            }, 450);
+        }
+
+        envelopeScene.addEventListener('click', openEnvelope);
+        envelopeScene.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        skipTypeBtn.addEventListener('click', finishTypewriter);
+
+        const memoryToggleBtn = document.getElementById('memoryToggleBtn');
+        const memoryFrame = document.getElementById('memoryFrame');
+
+        memoryToggleBtn.addEventListener('click', () => {
+            const isOpen = memoryFrame.classList.toggle('open');
+            memoryToggleBtn.setAttribute('aria-expanded', String(isOpen));
+            memoryToggleBtn.textContent = isOpen ? 'إخفاء ذكرياتنا ❣️' : 'ذكرياتنا ❣️';
+        });
+
+        const replyForm = document.getElementById('replyForm');
+        const replyInput = document.getElementById('replyInput');
+        const replyToast = document.getElementById('replyToast');
+        const replySentBox = document.getElementById('replySentBox');
+        const replySentText = document.getElementById('replySentText');
+        const editReplyBtn = document.getElementById('editReplyBtn');
+
+        function copyTextFallback(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        replyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = replyInput.value.trim();
+            if (!text) return;
+
+            replySentText.textContent = text;
+            replyForm.style.display = 'none';
+            replySentBox.classList.add('visible');
+
+            const copied = copyTextFallback(text);
+            replyToast.textContent = copied
+                ? 'تم نسخ ردك تلقائياً، اضغط "إرسال إلى Tellonym" والصقه.'
+                : 'اضغط "إرسال إلى Tellonym" لفتح الحساب.';
+        });
+
+        editReplyBtn.addEventListener('click', () => {
+            replySentBox.classList.remove('visible');
+            replyForm.style.display = 'block';
+            replyToast.textContent = '';
+            replyInput.focus();
+        });
+    </script>
+</body>
+</html>
